@@ -352,7 +352,7 @@ body.noruby .ruby-btn b { background: var(--muted); }
   content: "";
   position: absolute;
   left: 0;
-  top: 0.75em;
+  top: 0.52em;
   width: 16px;
   height: 16px;
   border: 2px solid var(--teal);
