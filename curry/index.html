@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Let's Make Curry!～カレーを作ろう 予算は500円～</title>
+<link rel="stylesheet" href="css/style.css?v=31">
+</head>
+<body>
+<div id="stage">
+  <!-- 背景・立ち絵 -->
+  <img id="bg" alt="">
+  <div id="props"></div>
+  <div id="charas"></div>
+  <div id="dim"></div>
+
+  <!-- アイテム枠 -->
+  <div id="itemFrame"><div id="itemInner"></div></div>
+
+  <!-- 目標の帯 -->
+  <div id="banner"><div class="t1">もくひょう</div><div class="t2"></div></div>
+
+  <!-- 残金 -->
+  <div id="money" class="hide"><img src="assets/img/purse_icon.webp" alt=""><span id="yen">500<small>円</small></span></div>
+
+  <!-- メッセージ窓 -->
+  <div id="msg" class="hide">
+    <div id="nameTag" class="hide"></div>
+    <div id="text"></div>
+    <div id="next"></div>
+    <div class="menu" id="msgMenu"></div>
+  </div>
+
+  <!-- 吹き出し（双子が出る場面） -->
+  <div id="bubble" class="hide"><span class="tag"></span><span class="bt"></span><i class="nx"></i></div>
+  <div class="menu hide" id="walkMenu"></div>
+
+  <!-- 画面ごとの部品（タイトル、名前入力など） -->
+  <div id="screen"></div>
+
+  <!-- 確認の窓 -->
+  <div id="askDim"></div>
+  <div id="ask"><div class="q"></div><div class="row"></div></div>
+
+  <!-- 暗転 -->
+  <div id="fade"></div>
+  <div id="toast"></div>
+</div>
+
+<script src="js/audio.js?v=11"></script>
+<script src="js/engine.js?v=8"></script>
+<script src="js/save.js?v=3"></script>
+<script src="js/settings.js?v=1"></script>
+<script src="js/items.js?v=2"></script>
+<script src="js/scenes/title.js?v=7"></script>
+<script src="js/scenes/living.js?v=3"></script>
+<script src="js/scenes/street1.js?v=6"></script>
+<script src="js/scenes/street2.js?v=10"></script>
+<script src="js/scenes/butcher.js?v=15"></script>
+<script src="js/scenes/nagano.js?v=23"></script>
+<script src="js/scenes/home.js?v=4"></script>
+<script src="js/scenes/battle.js?v=7"></script>
+<script src="js/scenes/badend.js?v=6"></script>
+<script src="js/scenes/goodend.js?v=15"></script>
+<script src="js/main.js?v=11"></script>
+</body>
+</html>
