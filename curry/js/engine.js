@@ -12,6 +12,26 @@ const G = {
     const s = Math.min(innerWidth / 1280, innerHeight / 720);
     $('stage').style.transform = `translate(-50%,-50%) scale(${s})`;
   },
+  canFullscreen() {
+    const el = document.documentElement;
+    return !!(document.fullscreenEnabled && el && typeof el.requestFullscreen === 'function');
+  },
+  isFullscreen() { return !!document.fullscreenElement; },
+  async toggleFullscreen() {
+    try {
+      if (this.isFullscreen()) await document.exitFullscreen();
+      else if (this.canFullscreen()) await document.documentElement.requestFullscreen();
+    } catch (e) {}
+  },
+  _fsLabel() {
+    return this.isFullscreen()
+      ? 'もとに<ruby>戻<rt>もど</rt></ruby>す'
+      : '<ruby>全画面<rt>ぜんがめん</rt></ruby>';
+  },
+  _updFsBtns() {
+    const label = this._fsLabel();
+    document.querySelectorAll('.mb.fsBtn, #titleFs').forEach(el => { el.innerHTML = label; });
+  },
 
   // ---------- 入力（クリック・タップ・Enter・スペース） ----------
   _advance: null,
@@ -219,12 +239,19 @@ const G = {
 
   // ---------- メニューのボタン（会話の窓の右上） ----------
   buildMenu() {
+    const items = ['もちもの', 'セーブ', 'ロード', 'せってい', 'タイトル'];
+    if (this.canFullscreen()) items.unshift('全画面');
     for (const m of [$('msgMenu'), $('walkMenu')]) { m.innerHTML = '';
-    ['もちもの', 'セーブ', 'ロード', 'せってい', 'タイトル'].forEach(t => {
-      const b = document.createElement('div'); b.className = 'mb'; b.textContent = t;
+    items.forEach(t => {
+      const b = document.createElement('div');
+      b.className = t === '全画面' ? 'mb fsBtn' : 'mb';
+      if (t === '全画面') b.innerHTML = this._fsLabel();
+      else b.textContent = t;
       b.addEventListener('click', async e => {
         e.stopPropagation(); Sound.unlock(); Sound.se('se_01_decision');
-        if (t === 'タイトル') {
+        if (t === '全画面') {
+          await this.toggleFullscreen();
+        } else if (t === 'タイトル') {
           if (await this.ask('タイトルにもどりますか？', 'セーブしていないところは消えます')) location.href = location.pathname;
         } else if (t === 'セーブ') await Save.screen('save');
         else if (t === 'ロード') await Save.screen('load');
@@ -245,6 +272,8 @@ const G = {
 };
 
 addEventListener('resize', () => G.fit());
+addEventListener('orientationchange', () => setTimeout(() => G.fit(), 100));
+document.addEventListener('fullscreenchange', () => { G.fit(); G._updFsBtns(); });
 $('stage').addEventListener('pointerdown', e => {
   if (e.target.closest('.mb,.btn,input')) return;
   G._onInput();

@@ -40,6 +40,7 @@ const Title = {
       const sc = $('screen'); sc.className = 'on';
       G.fadeIn(400);
       const unlocked = this.isJona();
+      const canFs = G.canFullscreen();
       let jona = unlocked && this.pickTitle() === 'jona';
       sc.innerHTML = `
         ${unlocked
@@ -52,6 +53,7 @@ const Title = {
           <div class="btn ${this.hasSave() ? '' : 'off'}">つづきから</div>
           <div class="btn">せってい</div>
         </div>
+        ${canFs ? '<div id="titleFs" role="button"></div>' : ''}
         ${unlocked ? '<div id="titleToggle" role="button"></div>' : ''}`;
       // 最初のタップで音を出せるようになったら、タイトルの曲を流す
       const startBgm = () => { Sound.unlock(); Sound.bgm('bgm_07_title', 1); stopStart(); };
@@ -60,6 +62,16 @@ const Title = {
       sc.addEventListener('pointerdown', startBgm, true);
       document.addEventListener('keydown', startBgm);
       if (Sound.unlocked) startBgm();
+
+      if (canFs) {
+        const fs = $('titleFs');
+        fs.innerHTML = G._fsLabel();
+        fs.addEventListener('click', e => {
+          e.stopPropagation();
+          Sound.se('se_01_decision');
+          G.toggleFullscreen();
+        });
+      }
 
       if (unlocked) {
         const tg = $('titleToggle');

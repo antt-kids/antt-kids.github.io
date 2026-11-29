@@ -96,6 +96,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-user-sele
 .mb{height:38px;padding:0 16px;box-sizing:border-box;display:flex;align-items:center;cursor:pointer;
   background:#fff8ec;border:3px solid #e597ab;border-radius:12px;box-shadow:0 0 0 2px #9c4a66;
   font-size:18px;font-weight:700;color:#4a3036;letter-spacing:.04em}
+.mb rt{font-size:9px;font-weight:700}
 .mb:hover{background:#ffe3ea}
 
 /* ===== 残金 ===== */
@@ -133,13 +134,21 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;-webkit-user-sele
 #tbgJ{opacity:0}#tbgJ.on{opacity:1}
 #titleLogo{position:absolute;left:7%;top:30%;width:46%}
 #titleMenu{position:absolute;left:234px;top:440px;display:flex;flex-direction:column;gap:18px}
-#titleToggle{position:absolute;right:20px;bottom:18px;z-index:3;padding:7px 16px;border-radius:999px;
+#titleToggle,#titleFs{position:absolute;bottom:18px;z-index:3;padding:7px 16px;border-radius:999px;
   background:rgba(255,248,236,.92);border:3px solid #e597ab;box-shadow:0 0 0 2px #9c4a66,0 4px 10px rgba(0,0,0,.22);
   color:#7a3048;font:700 15px/1.3 "Zen Maru Gothic",sans-serif;cursor:pointer;user-select:none;
   transition:transform .12s ease,background .15s ease}
-#titleToggle:hover{background:#fffdf8;transform:translateY(-1px)}
-#titleToggle:active{transform:translateY(1px)}
-#titleToggle rt{font-size:9px;font-weight:700}
+#titleToggle{right:20px}
+#titleFs{left:20px}
+#titleToggle:hover,#titleFs:hover{background:#fffdf8;transform:translateY(-1px)}
+#titleToggle:active,#titleFs:active{transform:translateY(1px)}
+#titleToggle rt,#titleFs rt{font-size:9px;font-weight:700}
+#rotHint{display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:99;
+  padding:8px 18px;border-radius:999px;background:rgba(255,248,236,.95);border:2px solid #e597ab;
+  box-shadow:0 0 0 2px #9c4a66,0 4px 12px rgba(0,0,0,.35);color:#7a3048;
+  font:700 14px/1.6 "Zen Maru Gothic",sans-serif;white-space:nowrap;pointer-events:none}
+#rotHint rt{font-size:9px;font-weight:700}
+@media (pointer:coarse) and (orientation:portrait){#rotHint{display:block}}
 .panel{position:absolute;left:50%;top:200px;width:660px;height:320px;margin-left:-330px;box-sizing:border-box;
   background:#fff8ec;border:7px solid #e597ab;border-radius:22px;box-shadow:0 0 0 3px #9c4a66,0 10px 24px rgba(0,0,0,.35);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;animation:pop .3s ease-out}
