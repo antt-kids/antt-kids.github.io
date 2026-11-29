@@ -153,7 +153,7 @@ const Street2 = {
       tablet('<div class="qtitle">八百屋クイズ</div>' + (hard ? '<div class="lvq hard">むずかしい</div>' : '<div class="lvq">かんたん</div>'));
       const QS = hard ? QUIZ_H : QUIZ;
       await G.say(Y, OJ, 'よーし、いくぞ！ <ruby>第<rt>だい</rt></ruby>1<ruby>問<rt>もん</rt></ruby>！', v('013'));
-      let score = 0, okN = 0, ngN = 0;
+      let score = 0, okN = 0;
       for (let i = 0; i < 5; i++) {
         const Q = QS[i];
         tablet(`<div class="no">第${i + 1}問</div><img class="photo" src="${IMG}quiz_${hard ? 'h' : ''}${i + 1}.webp">`);
@@ -176,8 +176,7 @@ const Street2 = {
             await G.say(Y, OJ, L[0], v(L[1]));
           }
         } else {
-          if (ngN++ % 2 === 0) await G.say(Y, OJ, 'ブッブー！ <ruby>残念<rt>ざんねん</rt></ruby>！', v('018'));
-          else await G.say(Y, OJ, `おしい！ <ruby>正解<rt>せいかい</rt></ruby>は${Q.ans || Q.c[Q.a]}でした！`, v((hard ? '019h_' : '019_') + 'abcde'[i]));
+          await G.say(Y, OJ, `おしい！ <ruby>正解<rt>せいかい</rt></ruby>は${Q.ans || Q.c[Q.a]}でした！`, v((hard ? '019h_' : '019_') + 'abcde'[i]));
         }
         m.remove();
       }
