@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Let's Make Curry! ～カレーを作ろう 予算は500円～｜AIなんでもつくり隊（ANTT）</title>
+  <meta name="description" content="予算500円で商店街へお買い物に行き、カレーを作るアドベンチャーゲーム『Let's Make Curry!』の紹介ページです。">
+  <link rel="icon" href="../../img/antt_logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Yusei+Magic&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=2">
+  <link rel="stylesheet" href="../../game.css?v=1">
+</head>
+<body class="noruby">
+
+  <header class="bar">
+    <div class="bar-in">
+      <a class="brand" href="../../index.html">
+        <img src="../../img/antt_logo.png" alt="" width="40" height="40">
+        <span>AIなんでもつくり<ruby>隊<rt>たい</rt></ruby></span>
+      </a>
+      <nav class="nav" aria-label="メニュー">
+        <a href="../../index.html#works">← <ruby>作品<rt>さくひん</rt></ruby>の<ruby>一覧<rt>いちらん</rt></ruby>へ</a>
+      </nav>
+      <button type="button" id="rubyToggle" class="ruby-btn" aria-pressed="false">ふりがな<b>なし</b></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="sec">
+      <div class="wrap">
+
+        <article class="card work">
+          <div class="work-pic">
+            <img src="../../img/curry_package.jpg" alt="Let's Make Curry! ～カレーを作ろう 予算は500円～ のパッケージ画像">
+            <span class="tape t-orange work-tag">ゲーム</span>
+          </div>
+          <div class="work-body">
+            <h1 class="game-title">Let's Make Curry!<br><small>～カレーを<ruby>作<rt>つく</rt></ruby>ろう <ruby>予算<rt>よさん</rt></ruby>は500<ruby>円<rt>えん</rt></ruby>～</small></h1>
+            <p>
+              <ruby>予算<rt>よさん</rt></ruby>500<ruby>円<rt>えん</rt></ruby>で<ruby>商店街<rt>しょうてんがい</rt></ruby>へお<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>に<ruby>行<rt>い</rt></ruby>き、カレーを<ruby>作<rt>つく</rt></ruby>るアドベンチャーゲームです。
+              クイズやじゃんけん、<ruby>間違<rt>まちが</rt></ruby>い<ruby>探<rt>さが</rt></ruby>し、カレーバトルなどのミニゲームがあります。
+            </p>
+            <dl class="credit">
+              <div><dt><ruby>作<rt>つく</rt></ruby>った<ruby>人<rt>ひと</rt></ruby></dt><dd>のってぃ<ruby>隊長<rt>たいちょう</rt></ruby></dd></div>
+              <div><dt><ruby>声<rt>こえ</rt></ruby>の<ruby>出演<rt>しゅつえん</rt></ruby></dt><dd>おうのすけ<ruby>隊員<rt>たいいん</rt></ruby>（<ruby>商店街<rt>しょうてんがい</rt></ruby>の<ruby>男<rt>おとこ</rt></ruby>の<ruby>子<rt>こ</rt></ruby>）</dd></div>
+              <div><dt>AIを<ruby>使<rt>つか</rt></ruby>ったところ</dt><dd>シナリオ・イラスト・<ruby>声<rt>こえ</rt></ruby>・BGM・プログラム</dd></div>
+              <div><dt><ruby>制作期間<rt>せいさくきかん</rt></ruby></dt><dd><ruby>約<rt>やく</rt></ruby>2<ruby>週間<rt>しゅうかん</rt></ruby>（<ruby>約<rt>やく</rt></ruby>75<ruby>時間<rt>じかん</rt></ruby>）</dd></div>
+            </dl>
+            <ul class="chips">
+              <li>パソコン・スマホ</li>
+              <li>フルボイス</li>
+              <li>ふりがなつき</li>
+            </ul>
+            <div class="play-area">
+              <a id="playBtn" class="btn btn-main" href="../../curry/index.html" target="_blank" rel="noopener"><ruby>遊<rt>あそ</rt></ruby>ぶ</a>
+              <p class="play-count" id="playCountWrap" hidden><b id="playCount">0</b><span> <ruby>回<rt>かい</rt></ruby> <ruby>遊<rt>あそ</rt></ruby>ばれました</span></p>
+            </div>
+          </div>
+        </article>
+
+        <section class="react card" aria-labelledby="reactTitle">
+          <h2 id="reactTitle"><ruby>遊<rt>あそ</rt></ruby>んだ<ruby>気持<rt>きも</rt></ruby>ちを、スタンプでおしえてね！</h2>
+          <p class="react-note" id="reactNote">ひとつだけ<ruby>押<rt>お</rt></ruby>せます。</p>
+          <div class="stamps" id="stamps">
+            <button type="button" class="stamp" data-type="fun" disabled>
+              <span class="face-emoji" aria-hidden="true">😆</span>
+              <span class="stamp-label"><ruby>楽<rt>たの</rt></ruby>しい</span>
+              <span class="stamp-count" data-count="fun">0</span>
+            </button>
+            <button type="button" class="stamp" data-type="moved" disabled>
+              <span class="face-emoji" aria-hidden="true">🥹</span>
+              <span class="stamp-label"><ruby>感動<rt>かんどう</rt></ruby></span>
+              <span class="stamp-count" data-count="moved">0</span>
+            </button>
+            <button type="button" class="stamp" data-type="shy" disabled>
+              <span class="face-emoji" aria-hidden="true">😊</span>
+              <span class="stamp-label"><ruby>照<rt>て</rt></ruby>れる</span>
+              <span class="stamp-count" data-count="shy">0</span>
+            </button>
+            <button type="button" class="stamp" data-type="surprise" disabled>
+              <span class="face-emoji" aria-hidden="true">😲</span>
+              <span class="stamp-label">びっくり</span>
+              <span class="stamp-count" data-count="surprise">0</span>
+            </button>
+          </div>
+        </section>
+
+        <p class="back"><a href="../../index.html#works">← ほかの<ruby>作品<rt>さくひん</rt></ruby>も<ruby>見<rt>み</rt></ruby>る</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p class="foot-name"><img src="../../img/antt_logo.png" alt="" width="34" height="34"><span>AIなんでもつくり<ruby>隊<rt>たい</rt></ruby>（ANTT）</span></p>
+      <p>お<ruby>問<rt>と</rt></ruby>い<ruby>合<rt>あ</rt></ruby>わせ・ご<ruby>感想<rt>かんそう</rt></ruby>：<a href="mailto:ai.nandemo.tt@gmail.com">ai.nandemo.tt@gmail.com</a></p>
+      <p class="privacy-note">スタンプと<ruby>遊<rt>あそ</rt></ruby>ばれた<ruby>回数<rt>かいすう</rt></ruby>のために、<ruby>名前<rt>なまえ</rt></ruby>などは<ruby>集<rt>あつ</rt></ruby>めず、このブラウザだけの<ruby>目印<rt>めじるし</rt></ruby>を<ruby>使<rt>つか</rt></ruby>っています。</p>
+      <p class="copy">© 2026 AIなんでもつくり隊（ANTT）</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('rubyToggle');
+      btn.addEventListener('click', function () {
+        var off = document.body.classList.toggle('noruby');
+        btn.setAttribute('aria-pressed', String(!off));
+        btn.innerHTML = off ? 'ふりがな<b>なし</b>' : 'ふりがな<b>あり</b>';
+      });
+    })();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, writeBatch, increment, onSnapshot }
+      from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC4K5KJKQ65TgQWfPXCLsMWmd_qQVeQDug",
+      authDomain: "antt-kids.firebaseapp.com",
+      projectId: "antt-kids",
+      storageBucket: "antt-kids.firebasestorage.app",
+      messagingSenderId: "283453119430",
+      appId: "1:283453119430:web:bd6d83b2f44be74cf830c7"
+    };
+
+    const GAME = "curry";
+    const TYPES = ["fun", "moved", "shy", "surprise"];
+    const stamps = document.getElementById("stamps");
+    const note = document.getElementById("reactNote");
+    const playBtn = document.getElementById("playBtn");
+    const NOTE_DEFAULT = note.innerHTML;
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      const gameRef = doc(db, "games", GAME);
+
+      // 回数の表示（リアルタイム）
+      onSnapshot(gameRef, (snap) => {
+        const d = snap.exists() ? snap.data() : {};
+        document.getElementById("playCount").textContent = (d.play || 0).toLocaleString();
+        document.getElementById("playCountWrap").hidden = false;
+        TYPES.forEach((t) => {
+          document.querySelector('[data-count="' + t + '"]').textContent = d[t] || 0;
+        });
+      }, () => {});
+
+      const cred = await signInAnonymously(auth);
+      const uid = cred.user.uid;
+      const myRef = doc(db, "reactions", GAME + "_" + uid);
+
+      function lock(type) {
+        stamps.querySelectorAll(".stamp").forEach((b) => {
+          b.disabled = true;
+          b.classList.toggle("mine", b.dataset.type === type);
+        });
+        note.innerHTML = "スタンプ、ありがとう！";
+      }
+
+      // すでに押していたら、その印を表示
+      const mine = await getDoc(myRef);
+      if (mine.exists()) {
+        lock(mine.data().type);
+      } else {
+        stamps.querySelectorAll(".stamp").forEach((b) => (b.disabled = false));
+      }
+
+      stamps.addEventListener("click", async (e) => {
+        const b = e.target.closest(".stamp");
+        if (!b || b.disabled) return;
+        const type = b.dataset.type;
+        stamps.querySelectorAll(".stamp").forEach((x) => (x.disabled = true));
+        try {
+          const batch = writeBatch(db);
+          batch.set(myRef, { gameId: GAME, type: type });
+          batch.set(gameRef, { [type]: increment(1) }, { merge: true });
+          await batch.commit();
+          lock(type);
+        } catch (err) {
+          note.textContent = "ごめんね、うまく送れませんでした。あとでもう一度ためしてね。";
+          stamps.querySelectorAll(".stamp").forEach((x) => (x.disabled = false));
+        }
+      });
+
+      // 「遊ぶ」ボタン：押された回数を数える（連打は10秒に1回まで）
+      let last = 0;
+      playBtn.addEventListener("click", () => {
+        const now = Date.now();
+        if (now - last < 10000) return;
+        last = now;
+        setDoc(gameRef, { play: increment(1) }, { merge: true }).catch(() => {});
+      });
+    } catch (err) {
+      note.textContent = "いまはスタンプをお休みしています。";
+    }
+  </script>
+</body>
+</html>
