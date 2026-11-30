@@ -84,6 +84,11 @@
               <span class="stamp-label">びっくり</span>
               <span class="stamp-count" data-count="surprise">0</span>
             </button>
+            <button type="button" class="stamp" data-type="clap" disabled>
+              <span class="face-emoji" aria-hidden="true">👏</span>
+              <span class="stamp-label">すごい！</span>
+              <span class="stamp-count" data-count="clap">0</span>
+            </button>
           </div>
         </section>
 
@@ -128,7 +133,7 @@
     };
 
     const GAME = "curry";
-    const TYPES = ["fun", "moved", "shy", "surprise"];
+    const TYPES = ["fun", "moved", "shy", "surprise", "clap"];
     const stamps = document.getElementById("stamps");
     const note = document.getElementById("reactNote");
     const playBtn = document.getElementById("playBtn");
