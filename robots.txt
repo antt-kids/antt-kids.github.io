@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /旧/
+Sitemap: https://antt-kids.github.io/sitemap.xml
