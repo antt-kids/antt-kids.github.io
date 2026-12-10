@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>マイクラのアドオンを作ってみよう｜AIなんでもつくり隊（ANTT）</title>
+  <meta name="description" content="AIのGeminiにたのんで、マインクラフト統合版のアドオンを作ってみました。しゃがんで攻撃すると炎が出る剣のアドオンです。親子で参加できる無料の体験会も準備中です。">
+  <link rel="icon" href="../../img/antt_logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Yusei+Magic&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../style.css?v=4">
+  <link rel="stylesheet" href="../../game.css?v=1">
+  <style>
+    .mc-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .mc-step { background: #fff; border: 2px dashed var(--line); border-radius: 16px; padding: 18px 18px 14px; }
+    .mc-step .rule-mark { margin: 0 0 6px; }
+    .mc-step h3 { margin: 0 0 4px; color: var(--navy); font-size: 1rem; line-height: 2; }
+    .mc-step p { margin: 0; font-size: 0.9rem; }
+    .mc-ask { margin: 18px 0 0; padding: 14px 18px; background: #fff3df; border-radius: 12px; font-size: 0.92rem; }
+    .mc-ask b { color: var(--orange); }
+    .event { padding: 28px 30px 30px; }
+    .event h2 { margin: 6px 0 14px; color: var(--navy); font-size: 1.3rem; line-height: 2.1; }
+    .event .credit dt { width: 7em; }
+    .event .soon { margin-top: 6px; }
+    .mc-note { margin: 28px 0 0; font-size: 0.8rem; color: var(--muted); text-align: center; }
+    @media (max-width: 820px) {
+      .mc-steps { grid-template-columns: 1fr 1fr; }
+      .event { padding: 22px 18px 24px; }
+    }
+  </style>
+</head>
+<body class="noruby">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ai-pen" viewBox="0 0 24 24"><path d="M4 20l1.2-4.6L15.8 4.8a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M13.6 7l3.4 3.4" stroke="#fff" stroke-width="2.2"/></symbol>
+  <symbol id="ai-brush" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.1-.5-1.3.3-2.4 1.7-2.4H18a3 3 0 0 0 3-3C21 7 17 3 12 3z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="7.5" cy="11" r="1.5" fill="#fff"/><circle cx="10.5" cy="7.2" r="1.5" fill="#fff"/><circle cx="15" cy="7.6" r="1.5" fill="#fff"/></symbol>
+  <symbol id="ai-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#fff"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M8.5 21h7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="ai-note" viewBox="0 0 24 24"><path d="M9 18V6l10-2v12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="6.5" cy="18" rx="2.8" ry="2.3" fill="#fff"/><ellipse cx="16.5" cy="16" rx="2.8" ry="2.3" fill="#fff"/></symbol>
+  <symbol id="ai-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ai-movie" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M16 10.5l5-3v9l-5-3z" fill="#fff"/></symbol>
+  <symbol id="ai-block" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+</svg>
+
+
+  <header class="bar">
+    <div class="bar-in">
+      <a class="brand" href="../../index.html">
+        <img src="../../img/antt_logo.png" alt="" width="40" height="40">
+        <span>AIなんでもつくり<ruby>隊<rt>たい</rt></ruby></span>
+      </a>
+      <nav class="nav" aria-label="メニュー">
+        <a href="../../index.html#works">← <ruby>作品<rt>さくひん</rt></ruby>の<ruby>一覧<rt>いちらん</rt></ruby>へ</a>
+      </nav>
+      <button type="button" id="rubyToggle" class="ruby-btn" aria-pressed="false">ふりがな<b>なし</b></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="sec">
+      <div class="wrap">
+
+        <article class="card work work-next">
+          <div class="work-pic work-video">
+            <iframe src="https://www.youtube-nocookie.com/embed/htbNLKNKa20" title="Geminiにたのむだけ！ほのおの剣アドオンを自作してみた" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          </div>
+          <div class="work-body">
+            <span class="tape t-orange">マイクラ</span>
+            <h1 class="game-title">マイクラのアドオンを<ruby>作<rt>つく</rt></ruby>ってみよう<br><small>「ほのおの<ruby>剣<rt>けん</rt></ruby>」アドオン</small></h1>
+            <p>
+              AIのGeminiにたのんで、マインクラフト（<ruby>統合版<rt>とうごうばん</rt></ruby>）のアドオンを<ruby>作<rt>つく</rt></ruby>ってみました。
+              いつもの<ruby>剣<rt>けん</rt></ruby>で、しゃがんで<ruby>攻撃<rt>こうげき</rt></ruby>すると、<ruby>炎<rt>ほのお</rt></ruby>がボワッ！と<ruby>出<rt>で</rt></ruby>ます。
+              むずかしいプログラムが<ruby>書<rt>か</rt></ruby>けなくても、AIに<ruby>話<rt>はな</rt></ruby>しかけながら<ruby>作<rt>つく</rt></ruby>れます。
+            </p>
+            <dl class="credit">
+              <div><dt><ruby>遊<rt>あそ</rt></ruby>べるもの</dt><dd>マインクラフト <ruby>統合版<rt>とうごうばん</rt></ruby></dd></div>
+            </dl>
+            <p class="ai-head">AIを<ruby>使<rt>つか</rt></ruby>ったところ</p>
+            <ul class="ai-badges" aria-label="AIを使ったところ"><li class="ai-badge"><span class="ai-icon ai-teal"><svg viewBox="0 0 24 24"><use href="#ai-block"/></svg></span><span class="ai-text"><span class="ai-role">アドオン<ruby>作<rt>づく</rt></ruby>り</span><span class="ai-name">Gemini</span></span></li><li class="ai-badge"><span class="ai-icon ai-orange"><svg viewBox="0 0 24 24"><use href="#ai-movie"/></svg></span><span class="ai-text"><span class="ai-role"><ruby>動画作<rt>どうがづく</rt></ruby>り</span><span class="ai-name">Antigravity</span></span></li></ul>
+            <ul class="chips">
+              <li>マイクラ</li>
+              <li>アドオン</li>
+              <li><ruby>大人<rt>おとな</rt></ruby>といっしょにやってみよう</li>
+            </ul>
+            <a class="btn btn-line" href="https://www.youtube.com/watch?v=htbNLKNKa20" target="_blank" rel="noopener">YouTubeで<ruby>見<rt>み</rt></ruby>る</a>
+          </div>
+        </article>
+
+        <h2 class="sub-title"><ruby>作<rt>つく</rt></ruby>り<ruby>方<rt>かた</rt></ruby>のながれ</h2>
+        <ol class="mc-steps">
+          <li class="mc-step">
+            <span class="rule-mark" style="background:var(--blue)">1</span>
+            <h3><ruby>考<rt>かんが</rt></ruby>える</h3>
+            <p>どんなアドオンにしたいか、ことばで<ruby>決<rt>き</rt></ruby>めます。</p>
+          </li>
+          <li class="mc-step">
+            <span class="rule-mark" style="background:var(--orange)">2</span>
+            <h3>AIにたのむ</h3>
+            <p>Geminiに「こんなアドオンを<ruby>作<rt>つく</rt></ruby>って」とお<ruby>願<rt>ねが</rt></ruby>いします。</p>
+          </li>
+          <li class="mc-step">
+            <span class="rule-mark" style="background:var(--yellow)">3</span>
+            <h3>マイクラでためす</h3>
+            <p>できたアドオンをマイクラに<ruby>入<rt>い</rt></ruby>れて、<ruby>遊<rt>あそ</rt></ruby>んでみます。</p>
+          </li>
+          <li class="mc-step">
+            <span class="rule-mark" style="background:var(--teal)">4</span>
+            <h3><ruby>直<rt>なお</rt></ruby>してもらう</h3>
+            <p>うまくいかないところは、AIに<ruby>伝<rt>つた</rt></ruby>えて<ruby>直<rt>なお</rt></ruby>してもらいます。</p>
+          </li>
+        </ol>
+        <p class="mc-ask"><b>たとえば：</b>「マイクラ<ruby>統合版<rt>とうごうばん</rt></ruby>のアドオンを<ruby>作<rt>つく</rt></ruby>って。<ruby>剣<rt>けん</rt></ruby>を<ruby>持<rt>も</rt></ruby>ってしゃがんで<ruby>攻撃<rt>こうげき</rt></ruby>したら、<ruby>炎<rt>ほのお</rt></ruby>が<ruby>出<rt>で</rt></ruby>るようにしたい」</p>
+
+        <section class="card event" id="event" aria-labelledby="eventTitle">
+          <span class="tape t-yellow"><ruby>体験会<rt>たいけんかい</rt></ruby></span>
+          <h2 id="eventTitle">「マイクラのアドオンを<ruby>作<rt>つく</rt></ruby>ってみよう」<ruby>体験会<rt>たいけんかい</rt></ruby></h2>
+          <p>AIといっしょに、<ruby>自分<rt>じぶん</rt></ruby>だけのアドオンを<ruby>作<rt>つく</rt></ruby>ってみませんか？ <ruby>親子<rt>おやこ</rt></ruby>で<ruby>参加<rt>さんか</rt></ruby>できる<ruby>体験会<rt>たいけんかい</rt></ruby>を<ruby>準備<rt>じゅんび</rt></ruby>しています。</p>
+          <dl class="credit">
+            <div><dt><ruby>参加費<rt>さんかひ</rt></ruby></dt><dd><ruby>無料<rt>むりょう</rt></ruby></dd></div>
+            <div><dt>マイクラ</dt><dd><ruby>統合版<rt>とうごうばん</rt></ruby>（iPad・Android・Windows）<br>※Switchではアドオンが<ruby>使<rt>つか</rt></ruby>えないため、<ruby>参加<rt>さんか</rt></ruby>できません</dd></div>
+            <div><dt><ruby>大人<rt>おとな</rt></ruby>の<ruby>方<rt>かた</rt></ruby></dt><dd><ruby>子<rt>こ</rt></ruby>どもがAIを<ruby>使<rt>つか</rt></ruby>うときは、<ruby>大人<rt>おとな</rt></ruby>がいっしょにいてください</dd></div>
+            <div><dt><ruby>日<rt>ひ</rt></ruby>にち</dt><dd><ruby>準備中<rt>じゅんびちゅう</rt></ruby>です。<ruby>決<rt>き</rt></ruby>まったらここでお<ruby>知<rt>し</rt></ruby>らせします</dd></div>
+          </dl>
+          <p>お<ruby>問<rt>と</rt></ruby>い<ruby>合<rt>あ</rt></ruby>わせ：<a href="mailto:ai.nandemo.tt@gmail.com">ai.nandemo.tt@gmail.com</a></p>
+        </section>
+
+        <p class="mc-note">※マインクラフトはMojang Studiosの<ruby>商標<rt>しょうひょう</rt></ruby>です。このページと<ruby>動画<rt>どうが</rt></ruby>は<ruby>非公式<rt>ひこうしき</rt></ruby>のもので、Mojang Studios・Microsoftとは<ruby>関係<rt>かんけい</rt></ruby>ありません。</p>
+
+        <p class="back"><a href="../../index.html#works">← ほかの<ruby>作品<rt>さくひん</rt></ruby>も<ruby>見<rt>み</rt></ruby>る</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p class="foot-name"><img src="../../img/antt_logo.png" alt="" width="34" height="34"><span>AIなんでもつくり<ruby>隊<rt>たい</rt></ruby>（ANTT）</span></p>
+      <p>お<ruby>問<rt>と</rt></ruby>い<ruby>合<rt>あ</rt></ruby>わせ・ご<ruby>感想<rt>かんそう</rt></ruby>：<a href="mailto:ai.nandemo.tt@gmail.com">ai.nandemo.tt@gmail.com</a></p>
+      <p class="copy">© 2026 AIなんでもつくり隊（ANTT）</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('rubyToggle');
+      btn.addEventListener('click', function () {
+        var off = document.body.classList.toggle('noruby');
+        btn.setAttribute('aria-pressed', String(!off));
+        btn.innerHTML = off ? 'ふりがな<b>なし</b>' : 'ふりがな<b>あり</b>';
+      });
+    })();
+  </script>
+</body>
+</html>
