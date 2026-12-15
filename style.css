@@ -412,13 +412,14 @@ body.noruby .ruby-btn b { background: var(--muted); }
 .ev-title{font-family:"Yusei Magic",sans-serif;font-weight:400;color:var(--navy);font-size:1.7rem;line-height:1.35;margin:10px 0 8px}
 .ev-title small{font-size:1.15rem}
 .ev-lead{font-weight:700;margin-bottom:16px}
-.ev-steps{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
-.ev-steps figure{margin:0;text-align:center;width:140px}
+.ev-steps{display:flex;align-items:flex-start;justify-content:center;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+.ev-steps figure{margin:0;text-align:center;width:180px}
 .ev-steps img,.ev-goal{width:110px;height:130px;object-fit:cover;border-radius:10px;border:2px solid var(--line);background:#fff;display:block;margin:0 auto}
+.ev-steps figure:first-child img{object-fit:contain}
 .ev-steps img.px{object-fit:contain;image-rendering:pixelated}
 .ev-goal{display:flex;align-items:center;justify-content:center;border:2px dashed var(--blue);font-weight:800;color:var(--navy);line-height:1.5}
 .ev-steps figcaption{font-size:.8rem;font-weight:700;color:var(--navy);margin-top:6px}
-.ev-arr{color:var(--orange)}
+.ev-arr{color:var(--orange);height:130px;display:flex;align-items:center}
 .ev-info{margin:0 0 18px}
 .ev-info div{display:grid;grid-template-columns:5.5em 1fr;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
 .ev-info dt{font-weight:800;color:var(--navy)}
