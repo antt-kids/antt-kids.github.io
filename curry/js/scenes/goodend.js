@@ -127,7 +127,7 @@ const GoodEnd = {
     ['UI・プログラミング', 'Claude'],
     ['ボイスディレクター', 'Antigravity'],
     ['ボイス', 'ElevenLabs'],
-    ['<ruby>男<rt>おとこ</rt></ruby>の<ruby>子<rt>こ</rt></ruby>の<ruby>声<rt>こえ</rt></ruby>', 'おうのすけ隊員<small>（AIなんでもつくり隊）</small>', '※ElevenLabsのボイスクローンで作成'],
+    ['<ruby>男<rt>おとこ</rt></ruby>の<ruby>子<rt>こ</rt></ruby>の<ruby>声<rt>こえ</rt></ruby>', 'レッド隊員<small>（AIなんでもつくり隊）</small>', '※ElevenLabsのボイスクローンで作成'],
     ['エンディング<ruby>曲<rt>きょく</rt></ruby>『ハッピーカレーワルツ』', '<small><ruby>作詞<rt>さくし</rt></ruby></small> のってぃ隊長<span class="sep"></span><small><ruby>作曲<rt>さっきょく</rt></ruby></small> Google Flow'],
     ['BGM', 'Google Flow'],
     ['<ruby>写真<rt>しゃしん</rt></ruby>', '食品画像のそざい屋さん'],
