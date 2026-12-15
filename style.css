@@ -406,3 +406,23 @@ body.noruby .ruby-btn b { background: var(--muted); }
 .ai-role { font-size: 0.78rem; font-weight: 800; color: var(--navy); }
 .ai-name { font-size: 0.8rem; color: var(--ink); }
 .ai-text ruby rt { margin-bottom: -0.2em; }
+
+/* ===== 体験会のお知らせ（1/30がおわったら消してOK） ===== */
+.ev-card{padding:28px 26px}
+.ev-title{font-family:"Yusei Magic",sans-serif;font-weight:400;color:var(--navy);font-size:1.7rem;line-height:1.35;margin:10px 0 8px}
+.ev-title small{font-size:1.15rem}
+.ev-lead{font-weight:700;margin-bottom:16px}
+.ev-steps{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:6px 0 18px}
+.ev-steps figure{margin:0;text-align:center;width:140px}
+.ev-steps img,.ev-goal{width:110px;height:130px;object-fit:cover;border-radius:10px;border:2px solid var(--line);background:#fff;display:block;margin:0 auto}
+.ev-steps img.px{object-fit:contain;image-rendering:pixelated}
+.ev-goal{display:flex;align-items:center;justify-content:center;border:2px dashed var(--blue);font-weight:800;color:var(--navy);line-height:1.5}
+.ev-steps figcaption{font-size:.8rem;font-weight:700;color:var(--navy);margin-top:6px}
+.ev-arr{color:var(--orange)}
+.ev-info{margin:0 0 18px}
+.ev-info div{display:grid;grid-template-columns:5.5em 1fr;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.ev-info dt{font-weight:800;color:var(--navy)}
+.ev-info dd{margin:0}
+.ev-btns{display:flex;gap:12px;flex-wrap:wrap}
+.ev-note{font-size:.8rem;margin-top:12px;opacity:.75}
+@media (max-width:600px){.ev-arr{display:none}.ev-steps figure{width:44%}.ev-info div{grid-template-columns:1fr;gap:2px}}
